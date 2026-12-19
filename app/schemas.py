@@ -11,4 +11,6 @@ class AnalysisResponse(BaseModel):
     matched_skills: list[str]
     missing_skills: list[str]
     recommendations: list[str]
+    ai_analysis: str | None = None
+    analysis_source: str = "regras locais"
 

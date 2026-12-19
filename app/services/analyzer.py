@@ -1,6 +1,7 @@
 import re
 
 from app.schemas import AnalysisResponse
+from app.services.local_ai import ask_local_model
 
 
 SKILLS = (
@@ -31,9 +32,12 @@ def analyze(job_description: str, candidate_profile: str) -> AnalysisResponse:
     ]
     if not recommendations:
         recommendations.append("Crie testes, documentação e uma demonstração do projeto.")
+    ai_analysis = ask_local_model(job_description, candidate_profile)
     return AnalysisResponse(
         score=score,
         matched_skills=matched,
         missing_skills=missing,
         recommendations=recommendations,
+        ai_analysis=ai_analysis,
+        analysis_source="IA local (Ollama)" if ai_analysis else "regras locais",
     )
