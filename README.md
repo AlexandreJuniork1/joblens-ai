@@ -1,101 +1,112 @@
 # 🔎 JobLens AI
 
-> An AI-powered job analyzer that compares a job description with your professional profile, identifies skill gaps and creates a focused study plan.
+> Analisador de vagas com IA local que compara uma descrição de vaga com o perfil profissional, identifica lacunas e sugere próximos passos.
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![RAG](https://img.shields.io/badge/RAG-coming%20next-7C3AED?style=for-the-badge)
-![License](https://img.shields.io/badge/license-MIT-22C55E?style=for-the-badge)
+![Ollama](https://img.shields.io/badge/Ollama-IA%20local-111827?style=for-the-badge)
+![RAG](https://img.shields.io/badge/RAG-próxima%20fase-7C3AED?style=for-the-badge)
+![License](https://img.shields.io/badge/licença-MIT-22C55E?style=for-the-badge)
 
-JobLens AI is a portfolio project focused on practical AI Engineering: structured APIs, document ingestion, retrieval-augmented generation, LLM evaluation and workflow automation with n8n.
+O JobLens AI é um projeto de portfólio focado em Engenharia de IA prática: API estruturada, análise explicável, inferência local com Ollama, RAG, avaliação de LLMs e automações com n8n.
 
-## 🎯 Problem
+## 🎯 Problema
 
-Job descriptions are long, inconsistent and full of hidden requirements. Candidates need a clear answer to three questions:
+Descrições de vagas são longas, inconsistentes e cheias de requisitos escondidos. A pessoa candidata precisa de respostas claras para três perguntas:
 
-1. How compatible is my profile with this role?
-2. Which skills am I missing?
-3. What should I study and practice next?
+1. Qual é a compatibilidade do meu perfil com essa vaga?
+2. Quais competências ainda faltam?
+3. O que devo estudar e praticar agora?
 
-## ✨ MVP
+## ✨ O que já funciona
 
-- Analyze a job description against a candidate profile
-- Extract technical skills from both texts
-- Calculate a transparent compatibility score
-- Identify matched skills and gaps
-- Generate a prioritized study plan
-- Expose the analysis through a documented REST API
+- Análise de uma vaga contra um perfil profissional.
+- Extração de competências técnicas dos dois textos.
+- Score de compatibilidade transparente.
+- Lista de competências encontradas e ausentes.
+- Recomendações de estudo.
+- Interface web em português.
+- API REST documentada com FastAPI.
+- IA local opcional com Ollama.
+- Fallback automático para regras locais quando a IA não estiver disponível.
+- Testes automatizados.
 
-## 🧠 AI roadmap
+## 🧠 Roadmap de IA
 
-### Phase 1 — Working baseline
+### Fase 1 — Base funcionando
 
-- [x] FastAPI project structure
-- [x] Input validation with Pydantic
-- [x] Explainable skill extraction
-- [x] Compatibility scoring
-- [x] Automated tests
+- [x] Estrutura do projeto FastAPI.
+- [x] Validação de entrada com Pydantic.
+- [x] Extração explicável de competências.
+- [x] Score de compatibilidade.
+- [x] Interface web em português.
+- [x] Testes automatizados.
 
-### Phase 2 — RAG
+### Fase 2 — RAG
 
-- [ ] Ingest CV, project README files and notes
-- [ ] Create embeddings
-- [ ] Store vectors in Chroma or PostgreSQL/pgvector
-- [ ] Retrieve evidence before generating the analysis
-- [ ] Cite the source document for every recommendation
+- [ ] Importar currículo, READMEs de projetos e anotações.
+- [ ] Criar embeddings.
+- [ ] Armazenar vetores com Chroma ou PostgreSQL/pgvector.
+- [ ] Buscar evidências antes de gerar a análise.
+- [ ] Informar a fonte de cada recomendação.
 
-### Phase 3 — LLM and agents
+### Fase 3 — LLM e agentes
 
-- [ ] Integrate Ollama for local inference
-- [ ] Add LangGraph orchestration
-- [ ] Generate interview questions
-- [ ] Add structured outputs and guardrails
-- [ ] Evaluate answer quality with a small golden dataset
+- [x] Integrar Ollama para inferência local.
+- [ ] Adicionar orquestração com LangGraph.
+- [ ] Gerar perguntas de entrevista.
+- [ ] Adicionar respostas estruturadas e proteções.
+- [ ] Avaliar qualidade com um conjunto de exemplos.
 
-### Phase 4 — Automation
+### Fase 4 — Automação
 
-- [ ] Add n8n workflow for job intake
-- [ ] Persist analyses
-- [ ] Send a weekly study summary
-- [ ] Add dashboard and history
+- [ ] Criar fluxo n8n para receber vagas.
+- [ ] Salvar análises.
+- [ ] Enviar resumo semanal de estudos.
+- [ ] Adicionar painel e histórico.
 
-## 🏗️ Architecture
+## 🏗️ Arquitetura atual
 
 ```text
-Job description + candidate documents
-                 │
-                 ▼
-          FastAPI ingestion
-                 │
-                 ├── baseline analyzer
-                 ├── embeddings + vector store (next)
-                 └── LLM/agent orchestration (next)
-                 │
-                 ▼
-       compatibility + gaps + study plan
-                 │
-                 ▼
-             n8n workflows (next)
+Descrição da vaga + perfil profissional
+                 ↓
+            API FastAPI
+                 ↓
+       Analisador determinístico
+                 ↓
+       Ollama local, se disponível
+                 ↓
+ Score + competências + recomendações + análise da IA
 ```
 
-## 🚀 Run locally
+O projeto funciona sem conta, sem chave de API e sem serviço pago.
+
+## 🚀 Rodar localmente
 
 ```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1   # Windows
+./.venv/Scripts/Activate.ps1   # Windows
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Open the API documentation at `http://127.0.0.1:8000/docs`.
+Para usar a IA local, instale o Ollama e baixe o modelo configurado:
 
-Run tests:
+```bash
+ollama pull llama3.2:1b
+```
+
+Abra no navegador em `http://127.0.0.1:8000`.
+
+Documentação da API: `http://127.0.0.1:8000/docs`.
+
+Rodar testes:
 
 ```bash
 pytest
 ```
 
-## 📡 Example request
+## 📡 Exemplo de requisição
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/v1/analyze \
@@ -103,32 +114,37 @@ curl -X POST http://127.0.0.1:8000/api/v1/analyze \
   -d @examples/analyze.json
 ```
 
-## 🔐 Design principles
+## 🔐 Princípios do projeto
 
-- Explainable results instead of an opaque score
-- Local-first AI with Ollama in the roadmap
-- No API keys required for the baseline
-- Small components that can be tested independently
-- Every AI feature must have evidence, evaluation and documentation
+- Resultado explicável em vez de score misterioso.
+- IA local como padrão para manter custo em R$ 0.
+- Nenhuma chave de API obrigatória.
+- Fallback seguro quando o Ollama estiver desligado.
+- Componentes pequenos e testáveis.
+- Toda funcionalidade de IA precisa de evidência, teste e documentação.
+- Código interno segue convenções profissionais em inglês; textos para a pessoa usuária ficam em português.
 
-## 🗺️ Repository structure
+## 🗺️ Estrutura do repositório
 
 ```text
 joblens-ai/
 ├── app/
-│   ├── main.py              # FastAPI application
-│   ├── schemas.py           # Request and response contracts
-│   └── services/analyzer.py # Explainable baseline analyzer
-├── examples/analyze.json
-├── tests/test_analyzer.py
+│   ├── main.py                  # Aplicação FastAPI
+│   ├── schemas.py               # Contratos de entrada e saída
+│   ├── services/analyzer.py     # Analisador explicável
+│   ├── services/local_ai.py     # Cliente opcional do Ollama
+│   └── web/                     # Interface web em português
+├── docs/                        # Decisões, planos e documentação
+├── examples/analyze.json        # Exemplo de requisição
+├── tests/                       # Testes automatizados
 ├── requirements.txt
 └── README.md
 ```
 
 ## 📌 Status
 
-🚧 MVP in development. The baseline is intentionally deterministic; RAG and local LLM capabilities will be added in small, testable iterations.
+🚧 MVP em desenvolvimento. A base determinística e a IA local já funcionam. RAG, banco de dados e automações serão adicionados em etapas pequenas e testáveis.
 
-## License
+## Licença
 
 MIT
