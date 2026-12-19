@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobLens AI | Analisador de vagas</title>
+    <link rel="stylesheet" href="/web/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="brand"><span class="brand-mark">✦</span> JobLens AI</div>
+        <span class="status"><i></i> MVP local</span>
+        <h1>Entenda se a vaga combina com você.</h1>
+        <p>Cole a vaga e seu perfil. O JobLens mostra o que você já domina e o que precisa desenvolver.</p>
+      </header>
+
+      <section class="grid">
+        <form id="analyzer-form" class="card form-card">
+          <label for="job">Descrição da vaga</label>
+          <textarea id="job" minlength="20" required placeholder="Ex.: Buscamos pessoa desenvolvedora Python com experiência em FastAPI, RAG, LLMs e PostgreSQL..."></textarea>
+          <label for="profile">Seu perfil</label>
+          <textarea id="profile" minlength="20" required placeholder="Ex.: Desenvolvedor com experiência em Python, APIs REST, SQL e Docker..."></textarea>
+          <button type="submit" id="submit">Analisar compatibilidade <span>→</span></button>
+          <p id="error" class="error" role="alert"></p>
+        </form>
+
+        <section id="result" class="card result-card empty">
+          <div class="empty-icon">◎</div>
+          <h2>Seu resultado aparece aqui</h2>
+          <p>Preencha os dois campos para receber uma análise objetiva.</p>
+        </section>
+      </section>
+      <footer>JobLens AI · primeira entrega · rodando no seu computador</footer>
+    </main>
+    <script src="/web/app.js"></script>
+  </body>
+</html>
