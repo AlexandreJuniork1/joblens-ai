@@ -2,6 +2,7 @@ import re
 
 from app.schemas import AnalysisResponse
 from app.services.local_ai import ask_local_model
+from app.services.retriever import retrieve_context
 
 
 SKILLS = (
@@ -32,7 +33,9 @@ def analyze(job_description: str, candidate_profile: str) -> AnalysisResponse:
     ]
     if not recommendations:
         recommendations.append("Crie testes, documentação e uma demonstração do projeto.")
-    ai_analysis = ask_local_model(job_description, candidate_profile)
+    context_items = retrieve_context(job_description, candidate_profile)
+    context = "\n".join(f"- {item['name']}: {item['content']}" for item in context_items)
+    ai_analysis = ask_local_model(job_description, candidate_profile, context)
     return AnalysisResponse(
         score=score,
         matched_skills=matched,
@@ -40,4 +43,5 @@ def analyze(job_description: str, candidate_profile: str) -> AnalysisResponse:
         recommendations=recommendations,
         ai_analysis=ai_analysis,
         analysis_source="IA local (Ollama)" if ai_analysis else "regras locais",
+        sources=[item["name"] for item in context_items],
     )

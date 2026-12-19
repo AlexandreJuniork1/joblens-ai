@@ -13,4 +13,5 @@ class AnalysisResponse(BaseModel):
     recommendations: list[str]
     ai_analysis: str | None = None
     analysis_source: str = "regras locais"
+    sources: list[str] = []
 
