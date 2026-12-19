@@ -24,6 +24,7 @@ button span { float: right; font-size: 1.3rem; }
 .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; } .columns h3 { font-size: .9rem; }
 ul { padding-left: 20px; color: #c4d0e5; line-height: 1.6; } .match { color: #6ee7c8; } .missing { color: #ffb4a2; }
 .recommendations { border-top: 1px solid #263957; margin-top: 18px; padding-top: 14px; } .recommendations li { color: #d5dded; }
+.ai-box { margin-top: 18px; padding: 14px; border: 1px solid #316c65; border-radius: 12px; background: rgba(26, 91, 83, .22); color: #c9fff0; } .ai-box p { margin: 8px 0 0; color: #d5dded; line-height: 1.5; }
 .error { color: #ff9f8f; min-height: 1.3em; }
 footer { text-align: center; color: #7184a5; padding: 24px 0 0; font-size: .82rem; }
 @media (max-width: 760px) { .grid, .columns { grid-template-columns: 1fr; } .status { position: static; display: block; margin-top: 12px; } h1 { margin-top: 42px; } }
