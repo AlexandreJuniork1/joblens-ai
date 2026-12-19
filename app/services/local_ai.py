@@ -15,7 +15,7 @@ def ask_local_model(job_description: str, candidate_profile: str, model: str = "
     payload = json.dumps({"model": model, "prompt": prompt, "stream": False}).encode()
     try:
         request = Request(OLLAMA_URL, data=payload, headers={"Content-Type": "application/json"})
-        with urlopen(request, timeout=4) as response:
+        with urlopen(request, timeout=60) as response:
             data = json.loads(response.read().decode())
         answer = data.get("response")
         return answer.strip() if isinstance(answer, str) and answer.strip() else None
