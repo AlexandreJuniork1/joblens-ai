@@ -28,6 +28,9 @@ Descrições de vagas são longas, inconsistentes e cheias de requisitos escondi
 - Interface web em português.
 - API REST documentada com FastAPI.
 - IA local opcional com Ollama.
+- RAG local com divisão em trechos, embeddings e busca por similaridade.
+- Modelo de embeddings `nomic-embed-text` via Ollama.
+- Contexto recuperado enviado para a LLM antes da resposta.
 - Fallback automático para regras locais quando a IA não estiver disponível.
 - Testes automatizados.
 
@@ -42,13 +45,14 @@ Descrições de vagas são longas, inconsistentes e cheias de requisitos escondi
 - [x] Interface web em português.
 - [x] Testes automatizados.
 
-### Fase 2 — RAG
+### Fase 2 — RAG local
 
-- [ ] Importar currículo, READMEs de projetos e anotações.
-- [ ] Criar embeddings.
-- [ ] Armazenar vetores com Chroma ou PostgreSQL/pgvector.
-- [ ] Buscar evidências antes de gerar a análise.
-- [ ] Informar a fonte de cada recomendação.
+- [x] Dividir o perfil em trechos.
+- [x] Criar embeddings locais.
+- [x] Buscar contexto por similaridade.
+- [x] Enviar o contexto para a LLM local.
+- [x] Informar os trechos usados na análise.
+- [ ] Persistir vetores com PostgreSQL/pgvector.
 
 ### Fase 3 — LLM e agentes
 
@@ -72,14 +76,16 @@ Descrição da vaga + perfil profissional
                  ↓
             API FastAPI
                  ↓
-       Analisador determinístico
+       Trechos + embeddings locais
+                 ↓
+       Busca por similaridade
                  ↓
        Ollama local, se disponível
                  ↓
  Score + competências + recomendações + análise da IA
 ```
 
-O projeto funciona sem conta, sem chave de API e sem serviço pago.
+O projeto funciona sem conta, sem chave de API e sem serviço pago. O RAG usa `nomic-embed-text` e o modelo de análise usa `llama3.2:1b`, ambos rodando localmente pelo Ollama.
 
 ## 🚀 Rodar localmente
 
@@ -94,6 +100,7 @@ Para usar a IA local, instale o Ollama e baixe o modelo configurado:
 
 ```bash
 ollama pull llama3.2:1b
+ollama pull nomic-embed-text
 ```
 
 Abra no navegador em `http://127.0.0.1:8000`.
@@ -143,7 +150,7 @@ joblens-ai/
 
 ## 📌 Status
 
-🚧 MVP em desenvolvimento. A base determinística e a IA local já funcionam. RAG, banco de dados e automações serão adicionados em etapas pequenas e testáveis.
+🚧 MVP em desenvolvimento. A base determinística, a IA local e o RAG com embeddings já funcionam. O próximo passo é persistir os vetores com PostgreSQL/pgvector.
 
 ## Licença
 
