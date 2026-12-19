@@ -2,7 +2,7 @@ import re
 
 from app.schemas import AnalysisResponse
 from app.services.local_ai import ask_local_model
-from app.services.retriever import retrieve_context
+from app.services.rag import chunk_text, retrieve
 
 
 SKILLS = (
@@ -33,8 +33,9 @@ def analyze(job_description: str, candidate_profile: str) -> AnalysisResponse:
     ]
     if not recommendations:
         recommendations.append("Crie testes, documentação e uma demonstração do projeto.")
-    context_items = retrieve_context(job_description, candidate_profile)
-    context = "\n".join(f"- {item['name']}: {item['content']}" for item in context_items)
+    chunks = chunk_text(candidate_profile)
+    selected = retrieve(job_description, chunks)
+    context = "\n".join(f"- Trecho do perfil: {item}" for item in selected)
     ai_analysis = ask_local_model(job_description, candidate_profile, context)
     return AnalysisResponse(
         score=score,
@@ -43,5 +44,5 @@ def analyze(job_description: str, candidate_profile: str) -> AnalysisResponse:
         recommendations=recommendations,
         ai_analysis=ai_analysis,
         analysis_source="IA local (Ollama)" if ai_analysis else "regras locais",
-        sources=[item["name"] for item in context_items],
+        sources=[f"trecho {index + 1} do perfil informado" for index, _ in enumerate(selected)],
     )
