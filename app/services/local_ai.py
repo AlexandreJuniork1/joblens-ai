@@ -1,0 +1,23 @@
+import json
+from urllib.error import URLError
+from urllib.request import Request, urlopen
+
+
+OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
+
+
+def ask_local_model(job_description: str, candidate_profile: str, model: str = "llama3.2") -> str | None:
+    prompt = (
+        "Você é um analisador de vagas. Responda em português, em no máximo 80 palavras. "
+        "Explique a compatibilidade e dê uma recomendação prática.\n\n"
+        f"VAGA:\n{job_description}\n\nPERFIL:\n{candidate_profile}"
+    )
+    payload = json.dumps({"model": model, "prompt": prompt, "stream": False}).encode()
+    try:
+        request = Request(OLLAMA_URL, data=payload, headers={"Content-Type": "application/json"})
+        with urlopen(request, timeout=4) as response:
+            data = json.loads(response.read().decode())
+        answer = data.get("response")
+        return answer.strip() if isinstance(answer, str) and answer.strip() else None
+    except (OSError, URLError, TimeoutError, ValueError, KeyError):
+        return None
