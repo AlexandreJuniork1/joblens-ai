@@ -3,8 +3,8 @@
 body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 10% 0%, #17345b 0, transparent 38%), #09111f; }
 .shell { width: min(1120px, 92%); margin: 0 auto; padding: 42px 0 24px; }
 .hero { position: relative; padding: 18px 4px 36px; }
-.brand { font-weight: 800; letter-spacing: -.03em; font-size: 1.15rem; color: #fff; }
-.brand-mark { color: #6ee7c8; margin-right: 8px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; letter-spacing: -.03em; font-size: 1.15rem; color: #fff; }
+.brand-logo { width: 28px; height: 28px; border-radius: 8px; }
 .status { position: absolute; right: 0; top: 18px; color: #a8b8d8; font-size: .82rem; }
 .status i { display: inline-block; width: 8px; height: 8px; background: #6ee7c8; border-radius: 50%; margin-right: 6px; }
 h1 { max-width: 680px; font-size: clamp(2.4rem, 6vw, 4.8rem); line-height: .98; letter-spacing: -.065em; margin: 60px 0 18px; }
