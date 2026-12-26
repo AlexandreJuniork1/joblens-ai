@@ -1,157 +1,113 @@
-# 🔎 JobLens AI
+<h1 align="center">JobLens AI</h1>
 
-> Analisador de vagas com IA local que compara uma descrição de vaga com o perfil profissional, identifica lacunas e sugere próximos passos.
+<p align="center"><b>Cole a vaga e o seu perfil. Veja o que você já tem, o que falta e de onde saiu cada resposta.</b></p>
 
-![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-IA%20local-111827?style=for-the-badge)
-![RAG](https://img.shields.io/badge/RAG-próxima%20fase-7C3AED?style=for-the-badge)
-![License](https://img.shields.io/badge/licença-MIT-22C55E?style=for-the-badge)
+<p align="center">
+  <img alt="Testes" src="https://github.com/AlexandreJuniork1/joblens-ai/actions/workflows/testes.yml/badge.svg">
+  <img alt="Python 3.11 ou mais novo" src="https://img.shields.io/badge/Python-3.11%2B-3776AB">
+  <img alt="Licença MIT" src="https://img.shields.io/badge/licença-MIT-22C55E">
+</p>
 
-O JobLens AI é um projeto de portfólio focado em Engenharia de IA prática: API estruturada, análise explicável, inferência local com Ollama, RAG, avaliação de LLMs e automações com n8n.
+## O problema
 
-## 🎯 Problema
+Descrição de vaga é longa e cheia de requisito escondido. O JobLens responde três perguntas:
 
-Descrições de vagas são longas, inconsistentes e cheias de requisitos escondidos. A pessoa candidata precisa de respostas claras para três perguntas:
+1. Quanto o meu perfil combina com esta vaga?
+2. O que ainda falta?
+3. O que estudar primeiro?
 
-1. Qual é a compatibilidade do meu perfil com essa vaga?
-2. Quais competências ainda faltam?
-3. O que devo estudar e praticar agora?
+Tudo roda no seu computador, de graça e sem chave de API. Seus textos não saem dele.
 
-## ✨ O que já funciona
+## Como usar
 
-- Análise de uma vaga contra um perfil profissional.
-- Extração de competências técnicas dos dois textos.
-- Score de compatibilidade transparente.
-- Lista de competências encontradas e ausentes.
-- Recomendações de estudo.
-- Interface web em português.
-- API REST documentada com FastAPI.
-- IA local opcional com Ollama.
-- RAG local com divisão em trechos, embeddings e busca por similaridade.
-- Modelo de embeddings `nomic-embed-text` via Ollama.
-- Contexto recuperado enviado para a LLM antes da resposta.
-- Fallback automático para regras locais quando a IA não estiver disponível.
-- Testes automatizados.
+Você precisa do [Python](https://www.python.org/downloads/) 3.11 ou mais novo.
 
-## 🧠 Roadmap de IA
+1. [Baixe o projeto](https://github.com/AlexandreJuniork1/joblens-ai/archive/refs/heads/main.zip) e extraia a pasta.
+2. Abra o terminal dentro dela e instale:
 
-### Fase 1 — Base funcionando
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-- [x] Estrutura do projeto FastAPI.
-- [x] Validação de entrada com Pydantic.
-- [x] Extração explicável de competências.
-- [x] Score de compatibilidade.
-- [x] Interface web em português.
-- [x] Testes automatizados.
+3. Ligue o JobLens. A tela abre sozinha no navegador:
 
-### Fase 2 — RAG local
+   ```bash
+   python -m app
+   ```
 
-- [x] Dividir o perfil em trechos.
-- [x] Criar embeddings locais.
-- [x] Buscar contexto por similaridade.
-- [x] Enviar o contexto para a LLM local.
-- [x] Informar os trechos usados na análise.
-- [ ] Persistir vetores com PostgreSQL/pgvector.
+### Ligar a IA local (opcional)
 
-### Fase 3 — LLM e agentes
+Sem ela, o score, as competências e as lacunas funcionam igual. Com ela, você ganha uma explicação em texto e uma busca melhor.
 
-- [x] Integrar Ollama para inferência local.
-- [ ] Adicionar orquestração com LangGraph.
-- [ ] Gerar perguntas de entrevista.
-- [ ] Adicionar respostas estruturadas e proteções.
-- [ ] Avaliar qualidade com um conjunto de exemplos.
-
-### Fase 4 — Automação
-
-- [ ] Criar fluxo n8n para receber vagas.
-- [ ] Salvar análises.
-- [ ] Enviar resumo semanal de estudos.
-- [ ] Adicionar painel e histórico.
-
-## 🏗️ Arquitetura atual
-
-```text
-Descrição da vaga + perfil profissional
-                 ↓
-            API FastAPI
-                 ↓
-       Trechos + embeddings locais
-                 ↓
-       Busca por similaridade
-                 ↓
-       Ollama local, se disponível
-                 ↓
- Score + competências + recomendações + análise da IA
-```
-
-O projeto funciona sem conta, sem chave de API e sem serviço pago. O RAG usa `nomic-embed-text` e o modelo de análise usa `llama3.2:1b`, ambos rodando localmente pelo Ollama.
-
-## 🚀 Rodar localmente
-
-```bash
-python -m venv .venv
-./.venv/Scripts/Activate.ps1   # Windows
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
-
-Para usar a IA local, instale o Ollama e baixe o modelo configurado:
+Instale o [Ollama](https://ollama.com/download) e baixe os modelos:
 
 ```bash
 ollama pull llama3.2:1b
 ollama pull nomic-embed-text
 ```
 
-Abra no navegador em `http://127.0.0.1:8000`.
+A IA roda no processador e pode demorar alguns segundos. Se você tem uma placa de vídeo dedicada, defina a variável `JOBLENS_GPU=1`.
 
-Documentação da API: `http://127.0.0.1:8000/docs`.
+### Usar dentro de outra IA (MCP)
 
-Rodar testes:
+O JobLens é também um servidor [MCP](https://modelcontextprotocol.io). Na tela, clique em **Conectar via MCP**, copie a configuração e cole no seu programa de IA (Claude, Cursor e outros). Ele ganha a ferramenta `analisar_vaga`.
+
+## Como funciona
+
+```text
+vaga + perfil
+   ├─ regras: competências, sinônimos e negação ("nunca usei Docker") ─► score
+   └─ perfil dividido em frases ─► busca de até 4 trechos úteis ─► IA local explica
+                                                                        └─► conferência ─► tela
+```
+
+- **O score não vem da IA.** Vem de regras que dá para ler em [`skills.py`](app/services/skills.py).
+- **A IA recebe só os trechos encontrados,** não o perfil inteiro.
+- **Cada trecho citado mostra o texto e a posição original.**
+- **A resposta da IA é descartada se inventar tecnologia ou contradisser as regras.**
+
+## Resultados medidos
+
+São 30 casos com gabarito, em português e inglês, em [`evals/casos.json`](evals/casos.json).
+
+| O que foi medido | Primeira versão | Versão atual |
+|---|---|---|
+| Acerto nas competências (F1) | 50% | **98%** |
+| Casos 100% corretos | 3 de 30 | **28 de 30** |
+
+| Busca de trechos | Trechos úteis encontrados | Parte do perfil enviada à IA |
+|---|---|---|
+| Sem Ollama | 95% | 38% |
+| Com embeddings | 100% | 57% |
+
+Na explicação em texto, a IA local respondeu 29 casos. A conferência barrou 8 e entregou 21. Quando uma resposta é barrada, a tela mostra só o resultado das regras.
+
+**Leia com cuidado:** os casos são fictícios, curtos e escritos por quem fez o projeto. A medição apontou erros nas regras, na busca e na conferência, que foram corrigidos, e os números acima são de depois das correções. Eles mostram evolução, não garantem o mesmo acerto em qualquer currículo.
+
+Para repetir a medição:
 
 ```bash
+pip install -r requirements-dev.txt
+python -m evals.run        # sem IA
+python -m evals.run --ia   # com o Ollama ligado
+```
+
+## Limites conhecidos
+
+- Só reconhece as competências da lista em [`skills.py`](app/services/skills.py).
+- Não entende competência descrita sem o nome. "Acompanho logs e métricas" não conta como observabilidade.
+- "Estou estudando RAG" conta como ter RAG.
+- A conferência olha só as tecnologias citadas. O modelo é pequeno e ainda pode escrever frases vagas ou fora do assunto.
+
+## Para desenvolvedores
+
+Python, FastAPI, Pydantic, Ollama e o SDK oficial de MCP. Testes com pytest e análise com ruff, rodando no GitHub Actions a cada envio, junto com a avaliação sem IA.
+
+```bash
+ruff check .
 pytest
 ```
 
-## 📡 Exemplo de requisição
-
-```bash
-curl -X POST http://127.0.0.1:8000/api/v1/analyze \
-  -H "Content-Type: application/json" \
-  -d @examples/analyze.json
-```
-
-## 🔐 Princípios do projeto
-
-- Resultado explicável em vez de score misterioso.
-- IA local como padrão para manter custo em R$ 0.
-- Nenhuma chave de API obrigatória.
-- Fallback seguro quando o Ollama estiver desligado.
-- Componentes pequenos e testáveis.
-- Toda funcionalidade de IA precisa de evidência, teste e documentação.
-- Código interno segue convenções profissionais em inglês; textos para a pessoa usuária ficam em português.
-
-## 🗺️ Estrutura do repositório
-
-```text
-joblens-ai/
-├── app/
-│   ├── main.py                  # Aplicação FastAPI
-│   ├── schemas.py               # Contratos de entrada e saída
-│   ├── services/analyzer.py     # Analisador explicável
-│   ├── services/local_ai.py     # Cliente opcional do Ollama
-│   └── web/                     # Interface web em português
-├── docs/                        # Decisões, planos e documentação
-├── examples/analyze.json        # Exemplo de requisição
-├── tests/                       # Testes automatizados
-├── requirements.txt
-└── README.md
-```
-
-## 📌 Status
-
-🚧 MVP em desenvolvimento. A base determinística, a IA local e o RAG com embeddings já funcionam. O próximo passo é persistir os vetores com PostgreSQL/pgvector.
-
 ## Licença
 
-MIT
+[MIT](LICENSE)
