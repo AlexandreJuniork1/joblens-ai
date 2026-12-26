@@ -1,48 +1,41 @@
-import re
+"""Compara a vaga com o perfil. O score sai de regras; a IA só explica."""
 
-from app.schemas import AnalysisResponse
+from app.schemas import AnalysisResponse, Source
 from app.services.local_ai import ask_local_model
 from app.services.rag import chunk_text, retrieve
+from app.services.skills import find_skills, with_implied
 
 
-SKILLS = (
-    "python", "fastapi", "rag", "llm", "langchain", "langgraph", "llamaindex",
-    "n8n", "postgresql", "pgvector", "chroma", "docker", "aws", "azure",
-    "gcp", "sql", "typescript", "javascript", "machine learning", "agents",
-    "embeddings", "evaluation", "observability", "mcp", "rest api",
-)
-
-
-def _skills(text: str) -> set[str]:
-    normalized = re.sub(r"\s+", " ", text.lower())
-    return {
-        skill for skill in SKILLS
-        if re.search(rf"(?<![a-z0-9]){re.escape(skill)}(?![a-z0-9])", normalized)
-    }
+def compare(job_description: str, candidate_profile: str) -> tuple[list[str], list[str]]:
+    """Devolve as competências da vaga que o perfil tem e as que faltam."""
+    required = find_skills(job_description)
+    available = with_implied(find_skills(candidate_profile))
+    return sorted(required & available), sorted(required - available)
 
 
 def analyze(job_description: str, candidate_profile: str) -> AnalysisResponse:
-    required = _skills(job_description)
-    available = _skills(candidate_profile)
-    matched = sorted(required & available)
-    missing = sorted(required - available)
-    score = round((len(matched) / len(required)) * 100) if required else 0
-    recommendations = [
-        f"Estude {skill} e adicione um exemplo prático ao seu portfólio."
-        for skill in missing
-    ]
+    matched, missing = compare(job_description, candidate_profile)
+    total = len(matched) + len(missing)
+    if not total:
+        # Sem requisito reconhecido não há conta a fazer: 0% daria a impressão errada.
+        return AnalysisResponse(
+            score=None,
+            matched_skills=[],
+            missing_skills=[],
+            recommendations=["Não reconheci competências técnicas na vaga. Cole a lista de requisitos completa."],
+        )
+    recommendations = [f"Estude {skill} e adicione um exemplo prático ao seu portfólio." for skill in missing]
     if not recommendations:
-        recommendations.append("Crie testes, documentação e uma demonstração do projeto.")
-    chunks = chunk_text(candidate_profile)
-    selected = retrieve(job_description, chunks)
-    context = "\n".join(f"- Trecho do perfil: {item}" for item in selected)
-    ai_analysis = ask_local_model(job_description, candidate_profile, context)
+        recommendations.append("Mostre no currículo um exemplo concreto de cada competência da vaga.")
+    selected = retrieve(job_description, chunk_text(candidate_profile))
+    context = "\n".join(f"[{chunk.number}] {chunk.text}" for chunk in selected)
+    ai_analysis = ask_local_model(context, matched, missing)
     return AnalysisResponse(
-        score=score,
+        score=round(len(matched) / total * 100),
         matched_skills=matched,
         missing_skills=missing,
         recommendations=recommendations,
         ai_analysis=ai_analysis,
-        analysis_source="IA local (Ollama)" if ai_analysis else "regras locais",
-        sources=[f"trecho {index + 1} do perfil informado" for index, _ in enumerate(selected)],
+        analysis_source="regras locais e IA local (Ollama)" if ai_analysis else "regras locais",
+        sources=[Source(number=chunk.number, text=chunk.text) for chunk in selected],
     )
