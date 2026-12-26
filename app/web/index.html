@@ -11,7 +11,8 @@
     <main class="shell">
       <header class="hero">
         <div class="brand"><img class="brand-logo" src="/web/favicon.svg" alt="" /> JobLens AI</div>
-        <span class="status"><i></i> MVP local</span>
+        <span class="status"><i></i> Roda no seu computador</span>
+        <button type="button" id="mcp-button" class="mcp-button">Conectar via MCP</button>
         <h1>Entenda se a vaga combina com você.</h1>
         <p>Cole a vaga e seu perfil. O JobLens mostra o que você já domina e o que precisa desenvolver.</p>
       </header>
@@ -19,9 +20,9 @@
       <section class="grid">
         <form id="analyzer-form" class="card form-card">
           <label for="job">Descrição da vaga</label>
-          <textarea id="job" minlength="20" required placeholder="Ex.: Buscamos pessoa desenvolvedora Python com experiência em FastAPI, RAG, LLMs e PostgreSQL..."></textarea>
+          <textarea id="job" minlength="20" maxlength="20000" required placeholder="Ex.: Buscamos pessoa desenvolvedora Python com experiência em FastAPI, RAG, LLMs e PostgreSQL..."></textarea>
           <label for="profile">Seu perfil</label>
-          <textarea id="profile" minlength="20" required placeholder="Ex.: Desenvolvedor com experiência em Python, APIs REST, SQL e Docker..."></textarea>
+          <textarea id="profile" minlength="20" maxlength="20000" required placeholder="Ex.: Desenvolvedor com experiência em Python, APIs REST, SQL e Docker..."></textarea>
           <button type="submit" id="submit">Analisar compatibilidade <span>→</span></button>
           <p id="error" class="error" role="alert"></p>
         </form>
@@ -32,7 +33,18 @@
           <p>Preencha os dois campos para receber uma análise objetiva.</p>
         </section>
       </section>
-      <footer>JobLens AI · primeira entrega · rodando no seu computador</footer>
+      <section id="mcp-modal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="mcp-title">
+          <button type="button" id="mcp-close" class="modal-close" aria-label="Fechar">×</button>
+          <span class="eyebrow">Integração</span>
+          <h2 id="mcp-title">Levar o JobLens para outra IA</h2>
+          <p>Copie e cole nas configurações de MCP do seu programa de IA (Claude, Cursor e outros). Ele passa a ter a ferramenta <strong>analisar_vaga</strong>.</p>
+          <pre id="mcp-config">Carregando...</pre>
+          <button type="button" id="mcp-copy" class="copy-button">Copiar configuração</button>
+          <p id="mcp-feedback" class="feedback" role="status"></p>
+        </div>
+      </section>
+      <footer>JobLens AI · seus textos não saem do seu computador</footer>
     </main>
     <script src="/web/app.js"></script>
   </body>
