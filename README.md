@@ -64,7 +64,7 @@ vaga + perfil
 - **O score não vem da IA.** Vem de regras que dá para ler em [`skills.py`](app/services/skills.py).
 - **A IA recebe só os trechos encontrados,** não o perfil inteiro.
 - **Cada trecho citado mostra o texto e a posição original.**
-- **A resposta da IA é descartada se inventar tecnologia ou contradisser as regras.**
+- **A resposta da IA é descartada se citar tecnologia conhecida pelas regras que não está na vaga nem no perfil, ou se contradisser as regras.**
 
 ## Resultados medidos
 
